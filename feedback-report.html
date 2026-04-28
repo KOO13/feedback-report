@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户反馈整理报告</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg-deep:#08080c;--bg-surface:#111118;--bg-card:#16161f;--bg-card-hover:#1c1c28;--text-primary:#e8e6e3;--text-secondary:#9895a3;--text-muted:#5c5a66;--accent:#f0a54a;--accent-glow:rgba(240,165,74,0.15);--accent-2:#7eb8da;--accent-3:#c98bdb;--accent-4:#6bc9a0;--accent-5:#e07070;--accent-6:#d4b87a;--accent-7:#8bb8d0;--border:rgba(255,255,255,0.06);--border-strong:rgba(255,255,255,0.1);--radius-sm:6px;--radius:10px;--radius-lg:16px;--shadow-card:0 1px 2px rgba(0,0,0,0.4),0 4px 16px rgba(0,0,0,0.2);--font-sans:'Noto Sans SC',-apple-system,sans-serif;--font-mono:'DM Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg-deep)}
+body{font-family:var(--font-sans);background:var(--bg-deep);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");background-repeat:repeat;background-size:256px 256px;pointer-events:none;z-index:9999;opacity:0.6}
+.ambient-orb{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;opacity:0.12}
+.ambient-orb-1{width:600px;height:600px;background:var(--accent);top:-200px;right:-150px}
+.ambient-orb-2{width:400px;height:400px;background:var(--accent-3);bottom:-100px;left:-100px;opacity:0.08}
+.container{max-width:1280px;margin:0 auto;padding:0 32px;position:relative;z-index:1}
+.header{padding:80px 0 60px;position:relative}
+.header-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;background:var(--accent-glow);border:1px solid rgba(240,165,74,0.2);font-size:13px;font-weight:500;color:var(--accent);margin-bottom:28px;letter-spacing:0.02em}
+.header-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.5)}}
+.header h1{font-size:clamp(36px,5vw,56px);font-weight:900;line-height:1.15;letter-spacing:-0.02em;margin-bottom:20px;background:linear-gradient(135deg,var(--text-primary) 0%,#c4b5a5 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header-subtitle{font-size:17px;color:var(--text-secondary);max-width:600px;line-height:1.7}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:64px}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;position:relative;overflow:hidden;transition:all 0.3s ease}
+.stat-card:hover{border-color:var(--border-strong);background:var(--bg-card-hover);transform:translateY(-2px);box-shadow:var(--shadow-card)}
+.stat-card .stat-icon{font-size:28px;margin-bottom:12px}
+.stat-card .stat-value{font-size:36px;font-weight:900;letter-spacing:-0.02em;line-height:1;margin-bottom:6px}
+.stat-card .stat-label{font-size:13px;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.05em}
+.stat-card.accent{border-left:3px solid var(--accent)}.stat-card.accent .stat-value{color:var(--accent)}
+.section{margin-bottom:72px}
+.section-header{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+.section-number{font-family:var(--font-mono);font-size:13px;color:var(--accent);font-weight:500;letter-spacing:0.05em;opacity:0.7}
+.section-title{font-size:28px;font-weight:700;letter-spacing:-0.01em}
+.section-line{flex:1;height:1px;background:var(--border);margin-left:8px}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:20px}
+.category-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;transition:all 0.3s ease;position:relative;overflow:hidden}
+.category-card:hover{border-color:var(--border-strong);background:var(--bg-card-hover);transform:translateY(-2px);box-shadow:var(--shadow-card)}
+.category-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;border-radius:3px 3px 0 0;opacity:0;transition:opacity 0.3s ease}
+.category-card:hover::before{opacity:1}
+.cat-1::before{background:var(--accent)}.cat-2::before{background:var(--accent-2)}.cat-3::before{background:var(--accent-3)}.cat-4::before{background:var(--accent-4)}.cat-5::before{background:var(--accent-5)}.cat-6::before{background:var(--accent-6)}.cat-7::before{background:var(--accent-7)}
+.cat-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.cat-emoji{font-size:32px;line-height:1;flex-shrink:0}
+.cat-title-group h3{font-size:17px;font-weight:700;margin-bottom:4px;letter-spacing:-0.01em}
+.cat-title-group .cat-count{font-size:12px;color:var(--text-muted);font-weight:500}
+.feedback-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.feedback-item{font-size:14px;color:var(--text-secondary);padding:10px 14px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.02);border:1px solid transparent;transition:all 0.2s ease;line-height:1.55;position:relative;cursor:default}
+.feedback-item:hover{background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text-primary)}
+.feedback-source{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle;letter-spacing:0.02em}
+.source-1{background:rgba(240,165,74,0.12);color:var(--accent)}.source-3{background:rgba(126,184,218,0.12);color:var(--accent-2)}.source-4{background:rgba(201,139,219,0.12);color:var(--accent-3)}.source-5{background:rgba(107,201,160,0.12);color:var(--accent-4)}.source-6{background:rgba(224,112,112,0.12);color:var(--accent-5)}.source-2{background:rgba(212,184,122,0.12);color:var(--accent-6)}
+.hot-topics{display:flex;flex-direction:column;gap:16px}
+.hot-topic-card{display:flex;align-items:center;gap:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 28px;transition:all 0.3s ease;position:relative;overflow:hidden}
+.hot-topic-card:hover{border-color:var(--border-strong);background:var(--bg-card-hover);transform:translateX(4px);box-shadow:var(--shadow-card)}
+.hot-rank{font-family:var(--font-mono);font-size:48px;font-weight:700;color:var(--accent);opacity:0.3;line-height:1;min-width:60px;text-align:center;transition:opacity 0.3s ease}
+.hot-topic-card:hover .hot-rank{opacity:0.6}
+.hot-topic-card:nth-child(1) .hot-rank{opacity:0.7;font-size:56px}
+.hot-topic-card:nth-child(2) .hot-rank{opacity:0.5}
+.hot-topic-card:nth-child(3) .hot-rank{opacity:0.4}
+.hot-content h4{font-size:17px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em}
+.hot-content p{font-size:14px;color:var(--text-secondary);line-height:1.6}
+.hot-bar{position:absolute;bottom:0;left:0;height:3px;border-radius:0 3px 0 0;background:var(--accent);transition:width 0.6s ease}
+.footer{border-top:1px solid var(--border);padding:40px 0;margin-top:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-info{font-size:13px;color:var(--text-muted)}.footer-meta{display:flex;gap:24px;font-size:13px;color:var(--text-muted)}
+.reveal{opacity:0;transform:translateY(24px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.cat-easter-egg{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:100;transition:all 0.3s ease;font-size:20px;opacity:0.5}
+.cat-easter-egg:hover{opacity:1;transform:scale(1.1);border-color:var(--accent);box-shadow:0 0 20px var(--accent-glow)}
+.cat-toast{position:fixed;bottom:84px;right:24px;background:var(--bg-card);border:1px solid var(--accent);border-radius:var(--radius);padding:12px 18px;font-size:13px;color:var(--text-primary);opacity:0;transform:translateY(10px);transition:all 0.3s ease;pointer-events:none;z-index:100;box-shadow:0 0 30px var(--accent-glow)}
+.cat-toast.show{opacity:1;transform:translateY(0)}
+.laser-dot{position:fixed;width:8px;height:8px;border-radius:50%;background:#f33;box-shadow:0 0 12px #f33,0 0 24px rgba(255,51,51,0.4);pointer-events:none;z-index:9998;opacity:0;transition:opacity 0.1s ease}
+@media(max-width:1024px){.category-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.container{padding:0 20px}.header{padding:48px 0 40px}.header h1{font-size:28px}.stats-row{grid-template-columns:1fr 1fr;gap:10px}.stat-card{padding:16px}.stat-card .stat-value{font-size:28px}.section-title{font-size:22px}.hot-rank{font-size:32px;min-width:44px}.hot-topic-card:nth-child(1) .hot-rank{font-size:40px}.hot-topic-card{padding:18px 20px}}
+@media(max-width:480px){.stats-row{grid-template-columns:1fr}.footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="ambient-orb ambient-orb-1"></div>
+<div class="ambient-orb ambient-orb-2"></div>
+<div class="laser-dot" id="laserDot"></div>
+<div class="container">
+<header class="header reveal">
+<div class="header-badge"><span class="header-badge-dot"></span>用户反馈 · 定性分析报告</div>
+<h1>用户反馈整理</h1>
+<p class="header-subtitle">基于近期用户访谈与反馈收集，按主题分类汇总核心需求与痛点，提炼五大需求热点，为产品迭代方向提供参考依据。</p>
+</header>
+<div class="stats-row reveal">
+<div class="stat-card accent"><div class="stat-icon">📋</div><div class="stat-value">7</div><div class="stat-label">主题分类</div></div>
+<div class="stat-card"><div class="stat-icon">💬</div><div class="stat-value">60+</div><div class="stat-label">反馈条目</div></div>
+<div class="stat-card"><div class="stat-icon">🔍</div><div class="stat-value">7</div><div class="stat-label">反馈来源</div></div>
+<div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-value">5</div><div class="stat-label">需求热点</div></div>
+</div>
+
+<section class="section reveal">
+<div class="section-header"><span class="section-number">01</span><h2 class="section-title">按主题分类汇总</h2><div class="section-line"></div></div>
+<div class="category-grid">
+
+<div class="category-card cat-1">
+<div class="cat-header"><span class="cat-emoji">🎯</span><div class="cat-title-group"><h3>QQ浏览器核心能力增强</h3><span class="cat-count">10 条反馈</span></div></div>
+<ul class="feedback-list">
+<li class="feedback-item">用QQ浏览器辅助写课题申报 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">用QQ浏览器做一些日常事项 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">QQ浏览器能像各款浏览器一样，做侧边栏式商城代写，给合同一键部署式传改 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">用QQ浏览器帮我总结视频内容生成报告 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">QQ浏览器搜索并阅读文献 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">怎么在QQ浏览器建立知识库 <span class="feedback-source source-5">图5</span></li>
+<li class="feedback-item">增加更多QQ浏览器Skill <span class="feedback-source source-5">图5</span></li>
+<li class="feedback-item">希望可以结合微博新闻 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">QQ浏览器信息汇总功能很好 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">QQ浏览器看小说，用QBot找心仪小说 <span class="feedback-source source-6">图6</span></li>
+</ul></div>
+
+<div class="category-card cat-2">
+<div class="cat-header"><span class="cat-emoji">🤖</span><div class="cat-title-group"><h3>Bot / Agent / Skill 生态</h3><span class="cat-count">13 条反馈</span></div></div>
+<ul class="feedback-list">
+<li class="feedback-item">使用QBotClaw帮电商数据分析，生成PPT，制作商品报告 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">用QBotClaw做了自动抓取Dribbble/Behance每日热门作品的关键词、配色 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">部署多agent，通过文字召唤agent进行多智能协作 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">自动汇总当日工作内容，通过邮箱记录、收集，生成汇报内容 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">给儿子用的教辅Skill，可以让小孩用Workbuddy做一些预习、打卡、错题 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">日报生成Skill，抓取财经新闻判断情绪，生成投资报 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">优化Skill社区，提供更多的示例与测试 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">提升Skill识别和智能筛选，根据个人喜好自动判断 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">提升Skill识别（prompt、样例/内容 & Skill create & Skill兼容等） <span class="feedback-source source-4">图4</span></li>
+<li class="feedback-item">Mac自用浏览器，VSCode类IDE等多个 <span class="feedback-source source-5">图5</span></li>
+<li class="feedback-item">增加更多AI浏览器Skill！ <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">刷网课开启内容→Skill，减少记录内容 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">图片生成可以更智能些 <span class="feedback-source source-3">图3</span></li>
+</ul></div>
+
+<div class="category-card cat-3">
+<div class="cat-header"><span class="cat-emoji">📊</span><div class="cat-title-group"><h3>工作 / 办公效率场景</h3><span class="cat-count">14 条反馈</span></div></div>
+<ul class="feedback-list">
+<li class="feedback-item">帮忙整理一个月内的周报，让我改写为日报 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">用飞书赛言做会议纪要 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">日报感觉涉及到技术内容，希望更易懂一些 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">拆解更好的本工，提高效率 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">建议接入外部报告，这样开源报告 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">减少查看每天信息的推送，减少广告推送 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">完成一个加今天10天旅游攻略 <span class="feedback-source source-1">图1</span></li>
+<li class="feedback-item">生成企业财报PPT，提供投资建议 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">希望多推荐自己相关搜索的更专业的观点 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">能够接入AI功能，日报排班 社交/行业推送 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">收集网络资讯 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">超轻办公有一个Skill，能搞定各种模板笔记、Excel各种数据等 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">工作中结合CRM系统，自动化操作，提升对外化能 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">商品价格优化 / 官网搜索更真实 <span class="feedback-source source-1">图1</span></li>
+</ul></div>
+
+<div class="category-card cat-4">
+<div class="cat-header"><span class="cat-emoji">💡</span><div class="cat-title-group"><h3>浏览器 / 搜索体验</h3><span class="cat-count">5 条反馈</span></div></div>
+<ul class="feedback-list">
+<li class="feedback-item">浏览器能够帮助我们提高工作的效率，更加精准应用 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">少说搜索研究，对就并且识别并进行低代质量陷阱，并生成全面的研究报告 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">支持多语言 下拉念（同步率） <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">更新速度加快 <span class="feedback-source source-3">图3</span></li>
+<li class="feedback-item">用恐虾赛帮我分析美股 <span class="feedback-source source-1">图1</span><span class="feedback-source source-3" style="margin-left:4px">图3</span></li>
+</ul></div>
+
+<div class="category-card cat-5">
+<div class="cat-header"><span class="cat-emoji">🧠</span><div class="cat-title-group"><h3>AI / 模型能力</h3><span class="cat-count">7 条反馈</span></div></div>
+<ul class="feedback-list">
+<li class="feedback-item">STT识别语音、翻译；TTS：可口音、可对翻英语老师Skill、生成演讲片段 <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">AI底座建议接入200+智能体模型，比如GPT-5 Claude等 <span class="feedback-source source-5">图5</span></li>
+<li class="feedback-item">希望接入PM评审、给PM在GitHub提供的开发者体验Skill <span class="feedback-source source-5">图5</span></li>
+<li class="feedback-item">希望AI主动推送用户感兴趣的内容 <span class="feedback-source source-5">图5</span></li>
+<li class="feedback-item">增加支持AI代理 <span class="feedback-source source-5">图5</span></li>
+<li class="feedback-item">希望发布到公众号 <span class="feedback-source source-5">图5</span></li>
+<li class="feedback-item">能识别项目主Prompt，指定/内容 & Skill creation & Skill兼容等 <span class="feedback-source source-4">图4</span></li>
+</ul></div>
+
+<div class="category-card cat-6">
+<div class="cat-header"><span class="cat-emoji">📱</span><div class="cat-title-group"><h3>产品形态 / 交互建议</h3><span class="cat-count">3 条反馈</span></div></div>
+<ul class="feedback-list">
+<li class="feedback-item">简化操作（关注于桌面、精灵） <span class="feedback-source source-6">图6</span></li>
+<li class="feedback-item">Mac用户也很多！我们加个专属入口 <span class="feedback-source source-5">图5</span></li>
+<li class="feedback-item">希望做个强大的助手类应用 <span class="feedback-source source-5">图5</span></li>
+</ul></div>
+
+<div class="category-card cat-7">
+<div class="cat-header"><span class="cat-emoji">🖥️</span><div class="cat-title-group"><h3>反馈 / 建议类</h3><span class="cat-count">12 条反馈 · 图2倒置便利贴</span></div></div>
+<ul class="feedback-list">
+<li class="feedback-item">希望增加PPT Skill <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">加入关键词搜索 <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">建议加入小程序交互，与插件共存 <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">多人合作Skill <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">浏览器能够自动帮我生成周报，收集我一周的工作内容 <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">希望未来可以智能分析个人习惯推送相关内容 <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">QQ浏览器接入DeepSeek <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">Skill的列表分类可以更清晰 <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">搜索结果想要更结构化一点 <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">配合插件可以一键生成导图 <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">图片批量处理 <span class="feedback-source source-2">图2</span></li>
+<li class="feedback-item">多轮对话体验优化 <span class="feedback-source source-2">图2</span></li>
+</ul></div>
+
+</div></section>
+
+<section class="section reveal">
+<div class="section-header"><span class="section-number">02</span><h2 class="section-title">需求热点 TOP 5</h2><div class="section-line"></div></div>
+<div class="hot-topics">
+<div class="hot-topic-card"><div class="hot-rank">01</div><div class="hot-content"><h4>QQ浏览器 + Bot/Skill 深度融合</h4><p>出现频率最高 —— 希望作为办公、学习、娱乐多场景入口</p></div><div class="hot-bar" style="width:95%"></div></div>
+<div class="hot-topic-card"><div class="hot-rank">02</div><div class="hot-content"><h4>Skill 生态建设</h4><p>模板丰富度、识别智能化、社区示例、创作工具链</p></div><div class="hot-bar" style="width:85%"></div></div>
+<div class="hot-topic-card"><div class="hot-rank">03</div><div class="hot-content"><h4>自动化工作流</h4><p>日报/周报/会议纪要/汇报自动生成</p></div><div class="hot-bar" style="width:75%"></div></div>
+<div class="hot-topic-card"><div class="hot-rank">04</div><div class="hot-content"><h4>垂直场景深度能力</h4><p>电商分析、股票分析、课题申报、教辅、财经投研</p></div><div class="hot-bar" style="width:65%"></div></div>
+<div class="hot-topic-card"><div class="hot-rank">05</div><div class="hot-content"><h4>Mac 端 & 多端支持</h4><p>希望有 Mac 专属入口、跨端体验一致</p></div><div class="hot-bar" style="width:55%"></div></div>
+</div></section>
+
+<footer class="footer reveal">
+<div class="footer-info">🐱 本报告由 Cowork AI 助手整理生成 · 数据来源：用户访谈反馈图1-图6</div>
+<div class="footer-meta"><span>生成日期：2026.04.27</span><span>版本：v1.0</span></div>
+</footer>
+</div>
+
+<div class="cat-easter-egg" id="catBtn" title="点我喵~">🐱</div>
+<div class="cat-toast" id="catToast"></div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Mark first visible elements immediately
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('visible');
+  });
+}, 100);
+
+// Cat easter egg
+const catBtn = document.getElementById('catBtn');
+const catToast = document.getElementById('catToast');
+const catMessages = [
+  '喵~ 主人也在看反馈报告呀！',
+  '这些用户说得很有道理呢，喵~',
+  '主人辛苦了，要不要摸摸头？',
+  '喵呜~ 我最喜欢纸箱了，但这个页面也不错！',
+  '报告里的Skill生态建设很重要喵！',
+  '主人主人，有激光笔吗？（眼睛发亮）',
+  '喵~ 这个页面是我帮主人做的哦！',
+  '60+条反馈，主人要好好看哦~'
+];
+
+let toastTimer;
+catBtn.addEventListener('click', () => {
+  const msg = catMessages[Math.floor(Math.random() * catMessages.length)];
+  catToast.textContent = msg;
+  catToast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => catToast.classList.remove('show'), 2500);
+});
+
+// Laser pointer effect
+const laserDot = document.getElementById('laserDot');
+let laserTimeout;
+document.addEventListener('mousemove', (e) => {
+  laserDot.style.left = e.clientX - 4 + 'px';
+  laserDot.style.top = e.clientY - 4 + 'px';
+  laserDot.style.opacity = '0.7';
+  clearTimeout(laserTimeout);
+  laserTimeout = setTimeout(() => { laserDot.style.opacity = '0'; }, 800);
+});
+
+// Hot bar animation on scroll
+const hotObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const bars = entry.target.querySelectorAll('.hot-bar');
+      bars.forEach((bar, i) => {
+        setTimeout(() => {
+          bar.style.width = bar.style.width; // trigger reflow
+        }, i * 100);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.hot-topics').forEach(el => hotObserver.observe(el));
+</script>
+</body>
+</html>
